@@ -1,0 +1,9 @@
+<section class="page" data-cy="topics-list">
+  <h1 class="visually-hidden">Thèmes</h1>
+
+  <div class="card-grid">
+    @for (topic of topicsList(); track topic.id) {
+      <app-topicscard [topic]="topic" (subscribe)="onSubscribe($event)"></app-topicscard>
+    }
+  </div>
+</section>

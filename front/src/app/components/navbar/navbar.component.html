@@ -1,0 +1,7 @@
+@if (isLoggedIn()) {
+  @defer (on immediate) {
+    <app-user-navbar />
+  } @placeholder {
+    <div class="navbar-placeholder" aria-hidden="true"></div>
+  }
+}

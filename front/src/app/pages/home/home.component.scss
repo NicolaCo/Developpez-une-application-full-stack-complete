@@ -1,7 +1,90 @@
-.center {
-  height: 100vh;
+@use '../../../styles/breakpoints' as bp;
+
+.feed-placeholder {
+  min-height: 60vh;
+}
+
+.home {
+  --home-actions-width: 352px;
+
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  min-height: 100dvh;
+  padding: 32px var(--mdd-gutter);
+}
+
+.home-logo {
+  display: block;
+  width: 100%;
+  max-width: var(--home-actions-width);
+  height: auto;
+}
+
+.home-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--home-actions-width);
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 168px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--mdd-border-strong);
+  border-radius: var(--mdd-radius-sm);
+  background: transparent;
+  color: var(--mdd-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.home-button:hover {
+  border-color: var(--mdd-accent);
+  background: color-mix(in srgb, var(--mdd-accent) 6%, transparent);
+  color: var(--mdd-accent);
+}
+
+.home-button:focus-visible {
+  outline: 2px solid var(--mdd-accent);
+  outline-offset: 2px;
+}
+
+@include bp.tablet-up {
+  .home {
+    --home-actions-width: 368px;
+  }
+
+  .home-actions {
+    gap: 32px;
+  }
+}
+
+@include bp.mobile {
+  .home {
+    --home-actions-width: 320px;
+
+    gap: 32px;
+  }
+
+  .home-actions {
+    flex-direction: column;
+  }
+
+  .home-button {
+    width: 100%;
+  }
 }

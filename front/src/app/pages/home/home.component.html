@@ -1,5 +1,16 @@
-<div class="center">
-  <img src="/assets/logo_p6.png" alt="logo" />
-  <h1>Welcome to MDD</h1>
-  <button mat-raised-button color="primary" (click)="start()">Commencer</button>
-</div>
+@if (!isLoggedIn()) {
+  <section class="home" data-cy="home">
+    <h1 class="visually-hidden">Bienvenue sur MDD</h1>
+    <img class="home-logo" src="/assets/logo_p6.webp" alt="MDD" width="695" height="401" fetchpriority="high" decoding="async" />
+    <div class="home-actions">
+      <a routerLink="/login" class="home-button" data-cy="login-link">Se connecter</a>
+      <a routerLink="/signup" class="home-button" data-cy="signup-link">S'inscrire</a>
+    </div>
+  </section>
+} @else {
+  @defer (on immediate) {
+    <app-feed></app-feed>
+  } @placeholder {
+    <section class="page feed-placeholder" aria-hidden="true"></section>
+  }
+}

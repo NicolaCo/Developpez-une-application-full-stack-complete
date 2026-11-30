@@ -1,0 +1,43 @@
+<section class="page" data-cy="feed">
+  <h1 class="visually-hidden">Fil d'actualité</h1>
+
+  <div class="list-toolbar">
+    <a mat-flat-button color="primary" routerLink="/posts/new" data-cy="new-post-link">
+      <span>Créer un article</span>
+    </a>
+
+    <button
+      mat-button
+      type="button"
+      class="sort-toggle"
+      (click)="toggleOrder()"
+      [attr.aria-label]="order() === 'desc' ? 'Trier par date : plus récents' : 'Trier par date : plus anciens'"
+      data-cy="sort-toggle"
+    >
+      <span>Trier par :</span>
+      <mat-icon iconPositionEnd>{{ order() === 'desc' ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
+    </button>
+  </div>
+
+  <div class="card-grid">
+    @for (post of posts(); track post.id) {
+      <mat-card class="post-card" data-cy="post-card">
+        <mat-card-header>
+          <a mat-card-title class="post-title-link" [routerLink]="['/posts', post.id]" data-cy="post-title">
+            {{ post.title }}
+          </a>
+          <mat-card-subtitle class="post-meta" data-cy="post-meta">
+            <span>{{ post.date | date: 'dd/MM/yyyy' }}</span>
+            <span>{{ post.author }}</span>
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p class="post-excerpt" data-cy="post-content">{{ post.content }}</p>
+        </mat-card-content>
+      </mat-card>
+    } @empty {
+      <p class="empty" data-cy="feed-empty">Aucun article. Abonnez-vous à un thème ou créez un article.</p>
+    }
+  </div>
+</section>
